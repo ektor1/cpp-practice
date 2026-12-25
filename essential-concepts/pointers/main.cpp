@@ -1,9 +1,6 @@
 #include <iostream>
-#include <stdlib.h> // to use malloc() function
-
-using namespace std;
-
-
+#include <iterator>
+using namespace std; 
 
 int main() {
     int a = 10;
@@ -13,7 +10,17 @@ int main() {
     cout << &p << endl; // address
     cout << *p << endl; // value in address i.e. dereferencing 
 
-    p = new int[5]; // pointer used for using heap memory
+    // allocate pointer to heap memory. Doesn't get deallocated when it goes out of scope
+    p = new int[5] {1,2,3,4,5}; 
+    cout << "pointer variable p: " << p << endl;
+    cout << "dereferencing p: " << *p << endl;
+
+    cout << "looping through p" << endl;
+    for (int i = 0; i < 5; i++) {
+        cout << p[i] << endl;
+    }
+    delete []p;
+    cout << p << endl;
 
     return 0;
 }
